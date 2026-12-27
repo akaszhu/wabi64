@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Wabi 64 — 2027 Goal & Vision Board",
+  "short_name": "Wabi 64",
+  "description": "A tactile 2027 New Year gift blending the Harada 64-box Mandala and Photo Vision Board with Wabi-Sabi calm.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

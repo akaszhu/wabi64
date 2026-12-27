@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --color-washi: #FAF6EE;
+  --color-washi-warm: #F3ECE0;
+  --color-washi-card: #FFFDF9;
+  --color-sumi: #1C1917;
+  --color-sumi-muted: #57534E;
+  --color-sumi-soft: #78716C;
+  --color-vermilion: #C84B31;
+  --color-vermilion-dark: #A63A23;
+  --color-kintsugi: #D4A359;
+  --color-kintsugi-light: #E8C784;
+  --color-kintsugi-dark: #A87B32;
+  --color-matcha: #4A7C59;
+  --color-matcha-soft: #E5EDE4;
+  --color-paper-line: rgba(28, 25, 23, 0.11);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-jp: "Noto Serif JP", Georgia, serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF6EE;
+    color: #1C1917;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #FAF6EE;
+    background-image:
+      radial-gradient(ellipse at 12% 8%, rgba(212, 163, 89, 0.09), transparent 45%),
+      radial-gradient(ellipse at 88% 92%, rgba(200, 75, 49, 0.06), transparent 45%),
+      radial-gradient(ellipse at 50% 45%, rgba(74, 124, 89, 0.04), transparent 55%);
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #C84B31;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle handmade washi grain texture */
+.washi-surface {
+  background-image:
+    radial-gradient(rgba(28, 25, 23, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(212, 163, 89, 0.04) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Subtle kintsugi gold seam hairline */
+.kintsugi-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 163, 89, 0.25) 15%,
+    #D4A359 48%,
+    #E8C784 52%,
+    rgba(212, 163, 89, 0.25) 85%,
+    transparent 100%
+  );
+}
+
+/* Hanko vermilion stamp texture */
+.hanko-seal {
+  border: 2px solid #C84B31;
+  color: #C84B31;
+  box-shadow: inset 0 0 0 1px rgba(200, 75, 49, 0.2);
+}
+
+/* Kintsugi shimmer burst when checking off an action */
+@keyframes kintsugiShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.kintsugi-shimmer-active {
+  position: relative;
+  overflow: hidden;
+}
+
+.kintsugi-shimmer-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 199, 132, 0.15) 25%,
+    rgba(212, 163, 89, 0.7) 50%,
+    rgba(255, 248, 224, 0.85) 55%,
+    rgba(212, 163, 89, 0.2) 75%,
+    transparent 100%
+  );
+  animation: kintsugiShimmer 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+/* Envelope flap 3D unwrap animation */
+.envelope-stage {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+  backface-visibility: hidden;
+}
+
+.envelope-flap-open {
+  transform: rotateX(-165deg);
+}
+
+/* Golden zone pulse highlight for 70-80% bar */
+.golden-zone-band {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(212, 163, 89, 0.32),
+    rgba(212, 163, 89, 0.32) 5px,
+    rgba(232, 199, 132, 0.5) 5px,
+    rgba(232, 199, 132, 0.5) 10px
+  );
+}
+
+/* Subtle modal / drawer enter */
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gentleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-gentle-fade {
+  animation: gentleFade 200ms ease-out both;
+}
+
+/* Smooth custom scrollbar for full 9x9 mandala on mobile */
+.mandala-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 163, 89, 0.65) transparent;
+}
+
+.mandala-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+
+.mandala-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(212, 163, 89, 0.65);
+  border-radius: 9999px;
+}
+
+.mandala-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Honor reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .kintsugi-shimmer-active::after {
+    display: none;
+  }
+}

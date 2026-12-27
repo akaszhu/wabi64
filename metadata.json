@@ -1,0 +1,6 @@
+{
+  "name": "Wabi 64",
+  "description": "A tactile 2027 New Year gift blending the Japanese Harada 64-box Mandala, a Photo Vision Board, Wabi-Sabi 70–80% mastery meter, friendly miss dares, and crisp offline downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
