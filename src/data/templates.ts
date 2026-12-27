@@ -295,7 +295,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           'Dark cool bedroom setup',
           'No caffeine past 2 PM',
           'Short 20-min recovery naps',
-          'Log morning readiness 1–5',
+          'Log morning readiness 1 to 5',
           'Evening screens off early',
           'Morning sunlight walk daily',
         ],
@@ -375,7 +375,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         missDare: 'Cook a full meal for family',
       },
       {
-        caption: '42.195 km — One honest step after another',
+        caption: '42.195 km, one honest step after another',
         goal: 'Taper calmly and trust the work',
         category: 'Fitness',
         stickers: ['sakura', 'daruma'],
@@ -415,7 +415,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
         colorId: 'cedar',
         missDare: 'Cook a full meal for family',
         actions: [
-          '2–3 full-body sessions weekly',
+          '2 to 3 full-body sessions weekly',
           'Pull exercises for desk posture',
           'Progressive core stability work',
           'Squat and hinge pattern weekly',
@@ -470,7 +470,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
           'Wind down ritual at 10 PM',
           'Charge phone outside bed reach',
           'Read paper pages before sleep',
-          'Aim 7.5–8h average weekly',
+          'Aim for 7.5 to 8h average weekly',
         ],
       },
       {
@@ -558,7 +558,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       {
         imageUrl: P.mindfulJournal,
         caption: 'Gentle energy check-ins instead of harsh tracking',
-        goal: 'Sleep 7.5–8 hours consistently',
+        goal: 'Sleep 7.5 to 8 hours consistently',
         category: 'Mindfulness',
         stickers: ['sparkles'],
         missDare: 'No social media for 48 hours',
@@ -1108,7 +1108,7 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
       },
       {
         imageUrl: P.matchaRitual,
-        caption: 'Tea beside the easel — craft flourishes in quiet warmth',
+        caption: 'Tea beside the desk, making things at an easy pace',
         goal: 'Keep studio playful & pressure-free',
         category: 'Joy',
         stickers: ['lotus'],

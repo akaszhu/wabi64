@@ -115,8 +115,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           </div>
 
           <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
-            Every export renders offscreen at full crisp resolution — even on phones. Signed with
-            your 2027 seal and <strong className="text-[#1C1917]">Gift from Akash Chandrasekar</strong>.
+            Every export renders offscreen at full resolution, even on phones. Signed with
+            your 2027 stamp and <strong className="text-[#1C1917]">Gift from Akash Chandrasekar</strong>.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -74,8 +74,8 @@ export default function App() {
     (pct: 70 | 80) => {
       notify(
         pct === 70
-          ? 'Kintsugi Complete — you reached the 70% Golden Zone!'
-          : 'You hit 80% — what a wonderful, steady 2027!'
+          ? 'You reached 70%. That is a full win for 2027.'
+          : 'You hit 80%. Great steady progress this year.'
       );
       if (prefersReducedMotion()) return;
       setCelebrationVisible(true);
@@ -512,8 +512,8 @@ export default function App() {
 
             <p className="text-xs sm:text-sm text-[#57534E] max-w-2xl">
               {board.activeMode === 'mandala'
-                ? 'One guiding 2027 goal, 8 synced pillars, and 64 concrete stepping stones — aim for 70–80%.'
-                : 'Arrange photos, intentions, and friendly dares on your personal 2027 wall.'}
+                ? 'One main goal for 2027, 8 linked pillars, and 64 small actions. Aim for 70 to 80%.'
+                : 'Arrange photos, goals, and fun dares on your 2027 board.'}
             </p>
           </div>
 

@@ -137,12 +137,12 @@ export function pickRandomDare(current?: string): string {
 }
 
 export const WABI_QUOTES: string[] = [
-  'Progress stitched in gold outshines perfection left unfinished.',
-  'Seventy percent lived wholeheartedly beats one hundred percent left on paper.',
-  'Fall seven times, mend with gold, rise eight.',
-  'Small quiet rituals, repeated kindly, reshape a whole year.',
-  'Honor the crack where the effort shows — that is where your growth lives.',
-  'Consistency is gentler than intensity and goes much further.',
+  'Steady progress beats waiting for perfection.',
+  'Finishing 70 to 80% of a year is a real win.',
+  'Fall seven times, get back up eight.',
+  'Small habits repeated weekly change a whole year.',
+  'Show up on ordinary days and let the months add up.',
+  'Consistency is kinder than intensity and goes much further.',
 ];
 
 export const VISION_CATEGORIES = [

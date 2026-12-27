@@ -433,7 +433,7 @@ export const MandalaView: React.FC<MandalaViewProps> = ({
             <div className="mt-4 p-4 rounded-xl bg-[#FAF1DF]/55 border border-[#D4A359]/45 animate-soft-rise">
               <div className="flex items-center justify-between gap-2 mb-2.5">
                 <p className="text-xs font-semibold text-[#1C1917]">
-                  Ideas for {activePillar.title || 'this pillar'} — tap any idea to add it into an open box
+                  Ideas for {activePillar.title || 'this pillar'}: tap any idea to fill an open box.
                 </p>
                 <button
                   type="button"
@@ -769,7 +769,7 @@ export const MandalaView: React.FC<MandalaViewProps> = ({
                   Friendly Miss Dares for Your 8 Pillars
                 </h3>
                 <p className="text-xs text-[#57534E]">
-                  Lighthearted accountability keeps goals joyful — spin a dare or write your own.
+                  Pick a fun dare or write your own to keep goals light.
                 </p>
               </div>
               <button

@@ -42,7 +42,7 @@ export const DareField: React.FC<DareFieldProps> = ({
             darkSurface ? 'text-[#E8C784]' : 'text-[#57534E]'
           }`}
         >
-          If I Miss It — My Dare / Consequence
+          If I miss it: my dare
         </label>
         <button
           type="button"

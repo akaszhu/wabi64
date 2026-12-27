@@ -201,7 +201,7 @@ function slugifyFilePart(name: string): string {
 }
 
 /* ------------------------------------------------------------------
-   1A. High-Resolution PNG Poster — 9×9 Harada Open Window 64 Mandala
+   1A. High-Resolution PNG Poster: 9x9 Harada Open Window 64 Mandala
 ------------------------------------------------------------------- */
 export async function downloadMandalaPosterPNG(state: WabiBoardState): Promise<void> {
   await ensureFontsReady();
@@ -243,15 +243,15 @@ export async function downloadMandalaPosterPNG(state: WabiBoardState): Promise<v
   const pct = Math.round((completed / 64) * 100);
   const zoneNote =
     pct >= 70 && pct <= 80
-      ? ' · Kintsugi Complete'
+      ? ' · 70 to 80% reached'
       : pct > 80
-        ? ' · Beyond Golden Zone'
+        ? ' · Past 80%'
         : '';
 
   ctx.fillStyle = '#57534E';
   ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(
-    `${completed} / 64 actions (${pct}%)${zoneNote} · Aim for 70–80%`,
+    `${completed} / 64 actions (${pct}%)${zoneNote} · Aim for 70 to 80%`,
     pad,
     278
   );
@@ -410,7 +410,7 @@ export async function downloadMandalaPosterPNG(state: WabiBoardState): Promise<v
   ctx.textAlign = 'left';
   ctx.fillStyle = '#57534E';
   ctx.font = 'italic 26px "Fraunces", Georgia, serif';
-  ctx.fillText('“Progress stitched in gold outshines perfection left unfinished.”', pad, footerY);
+  ctx.fillText('Steady progress beats waiting for perfection.', pad, footerY);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#1C1917';
@@ -421,7 +421,7 @@ export async function downloadMandalaPosterPNG(state: WabiBoardState): Promise<v
 }
 
 /* ------------------------------------------------------------------
-   1B. High-Resolution PNG Poster — 2027 Photo Vision Board
+   1B. High-Resolution PNG Poster: 2027 Photo Vision Board
 ------------------------------------------------------------------- */
 export async function downloadVisionPosterPNG(state: WabiBoardState): Promise<void> {
   await ensureFontsReady();
@@ -580,7 +580,7 @@ export async function downloadVisionPosterPNG(state: WabiBoardState): Promise<vo
   ctx.textAlign = 'left';
   ctx.fillStyle = t.muted;
   ctx.font = 'italic 26px "Fraunces", Georgia, serif';
-  ctx.fillText('Wabi-Sabi: Aim for 70–80%, progress over perfection.', pad, footerY);
+  ctx.fillText('Aim for 70 to 80%. Real life is never 100%.', pad, footerY);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = t.ink;
@@ -748,7 +748,7 @@ export function downloadPrintablePDF(state: WabiBoardState): void {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.text(
-    `${completed} / 64 actions (${pct}%) · Golden Wabi-Sabi Zone: 70–80% (45–51 boxes)`,
+    `${completed} / 64 actions (${pct}%) · Target range: 70 to 80% (45 to 51 boxes)`,
     margin,
     23
   );
@@ -858,7 +858,7 @@ export function downloadPrintablePDF(state: WabiBoardState): void {
   doc.setTextColor(87, 83, 78);
   doc.setFont('times', 'italic');
   doc.setFontSize(8);
-  doc.text('Wabi-Sabi: Progress over perfection — celebrate reaching 70–80%.', margin, pageH - 5);
+  doc.text('Aim for 70 to 80%. Finishing most of your plan is a full win.', margin, pageH - 5);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(28, 25, 23);
   doc.text('Gift from Akash Chandrasekar', pageW - margin, pageH - 5, { align: 'right' });
@@ -876,7 +876,7 @@ export function downloadPrintablePDF(state: WabiBoardState): void {
   doc.setTextColor(28, 25, 23);
   doc.setFont('times', 'bold');
   doc.setFontSize(17);
-  doc.text(`${formatBoardTitle(state.userName)} — Miss Dares Sheet`, margin, 20);
+  doc.text(`${formatBoardTitle(state.userName)}: Miss Dares Sheet`, margin, 20);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
@@ -915,12 +915,12 @@ export function downloadPrintablePDF(state: WabiBoardState): void {
     doc.setTextColor(200, 75, 49);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.5);
-    doc.text('If I Miss It — My Dare / Consequence:', x + 4, y + 14);
+    doc.text('If I miss it: my dare', x + 4, y + 14);
 
     doc.setTextColor(28, 25, 23);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
-    const dareLines = doc.splitTextToSize(p.missDare || '— (add a fun dare)', dW - 8).slice(0, 2);
+    const dareLines = doc.splitTextToSize(p.missDare || '(add a fun dare)', dW - 8).slice(0, 2);
     doc.text(dareLines, x + 4, y + 19.5);
   });
 
@@ -946,7 +946,7 @@ export function downloadPrintablePDF(state: WabiBoardState): void {
       doc.text(doc.splitTextToSize(label, 145)[0], margin, ry);
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(87, 83, 78);
-      const dareText = c.missDare ? `Dare: ${c.missDare}` : 'Dare: —';
+      const dareText = c.missDare ? `Dare: ${c.missDare}` : 'Dare: none set';
       doc.text(doc.splitTextToSize(dareText, 120)[0], margin + 150, ry);
       ry += 5.2;
     });

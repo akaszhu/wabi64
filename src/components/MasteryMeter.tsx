@@ -36,17 +36,17 @@ export const MasteryMeter: React.FC<MasteryMeterProps> = ({
 
   const statusHeadline = isEmpty
     ? isVision
-      ? 'Add your first vision card to begin'
-      : 'Start with a few actions — no rush'
+      ? 'Add your first vision card to begin.'
+      : 'Start with a few actions whenever you are ready.'
     : beyondGolden
-      ? 'Beyond the Golden Zone — savor your momentum'
+      ? 'Above 80%. You went past the target range.'
       : inGoldenZone
-        ? 'Kintsugi Complete ✨'
+        ? 'Goal range reached.'
         : pct >= 45
-          ? 'Warm steady rhythm — the gold zone is close'
+          ? 'Making steady progress toward 70%.'
           : completed > 0
-            ? 'Every quiet check mark stitches the year'
-            : 'Ready when you are — aim for 70–80%';
+            ? 'Good start. Keep going a little at a time.'
+            : 'Aim for 70 to 80% over the year.';
 
   return (
     <section
@@ -74,7 +74,7 @@ export const MasteryMeter: React.FC<MasteryMeterProps> = ({
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#D4A359]" />
-                {inGoldenZone ? 'Kintsugi Complete' : 'Golden Zone Passed'}
+                {inGoldenZone ? '70 to 80% reached' : 'Past 80%'}
               </span>
             )}
           </div>
@@ -119,7 +119,7 @@ export const MasteryMeter: React.FC<MasteryMeterProps> = ({
               darkSurface ? 'text-[#E8C784]' : 'text-[#8C6523]'
             }`}
           >
-            70–80% Golden Zone
+            70 to 80% target
           </span>
         </div>
 
@@ -189,8 +189,7 @@ export const MasteryMeter: React.FC<MasteryMeterProps> = ({
         }`}
       >
         <p className="leading-relaxed">
-          Nobody needs 100%. In Wabi-Sabi, reaching <strong className={darkSurface ? 'text-[#E8C784]' : 'text-[#1C1917]'}>70–80%</strong> is{' '}
-          <strong className={darkSurface ? 'text-[#E8C784]' : 'text-[#1C1917]'}>Kintsugi Complete ✨</strong> — a huge, honest win.
+          Real life is never 100%. Finishing <strong className={darkSurface ? 'text-[#E8C784]' : 'text-[#1C1917]'}>70 to 80%</strong> is a full win.
         </p>
 
         {!isEmpty && safeTotal > 0 && (
@@ -201,11 +200,11 @@ export const MasteryMeter: React.FC<MasteryMeterProps> = ({
               </span>
             ) : leftTo80 > 0 ? (
               <span className={darkSurface ? 'text-[#E8C784]' : 'text-[#8C6523]'}>
-                In the Golden Zone · {leftTo80} to 80%
+                In target range · {leftTo80} to 80%
               </span>
             ) : (
               <span className={darkSurface ? 'text-[#E8C784]' : 'text-[#4A7C59]'}>
-                Golden Zone achieved ({target70}–{target80} target)
+                Target reached ({target70} to {target80})
               </span>
             )}
           </div>
