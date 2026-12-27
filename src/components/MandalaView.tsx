@@ -28,6 +28,7 @@ interface MandalaViewProps {
   onUpdatePillar: (pillarId: number, patch: Partial<Pick<MandalaPillar, 'title' | 'emoji' | 'color' | 'tint' | 'missDare'>>) => void;
   onUpdateActionText: (pillarId: number, actionIndex: number, text: string) => void;
   onToggleActionDone: (pillarId: number, actionIndex: number, eventOrigin?: { x: number; y: number }) => void;
+  onGoldenZoneHit?: (pct: 70 | 80) => void;
 }
 
 /** Cell positions inside an outer 3x3 block that hold the 8 actions (skipping center 4) */
@@ -40,6 +41,7 @@ export const MandalaView: React.FC<MandalaViewProps> = ({
   onUpdatePillar,
   onUpdateActionText,
   onToggleActionDone,
+  onGoldenZoneHit,
 }) => {
   const [zoomedBlock, setZoomedBlock] = useState<'center' | number | null>(null);
   const [shimmerKey, setShimmerKey] = useState<string | null>(null);
@@ -82,8 +84,12 @@ export const MandalaView: React.FC<MandalaViewProps> = ({
 
       // Extra celebration if this check enters the 70-80% Golden Wabi-Sabi Zone (45..51)
       const nextCompleted = stats.completed + 1;
-      if (nextCompleted === 45 || nextCompleted === 52) {
+      if (nextCompleted === 45) {
         triggerKintsugiConfetti(origin, 'celebrate');
+        onGoldenZoneHit?.(70);
+      } else if (nextCompleted === 52) {
+        triggerKintsugiConfetti(origin, 'celebrate');
+        onGoldenZoneHit?.(80);
       } else {
         triggerKintsugiConfetti(origin, 'subtle');
       }
@@ -476,9 +482,9 @@ export const MandalaView: React.FC<MandalaViewProps> = ({
                     <button
                       type="button"
                       onClick={(e) => handleCheck(e, activePillar.id, idx, action.done)}
-                      className={`w-7 h-7 rounded-full border flex items-center justify-center transition-all ${
+                      className={`w-7 h-7 rounded-full border flex items-center justify-center transition-all spring-press ${
                         action.done
-                          ? 'bg-[#D4A359] border-[#B8832E] text-white scale-105'
+                          ? 'bg-[#D4A359] border-[#B8832E] text-white animate-check-pop'
                           : 'bg-[#FAF6EE] border-[#1C1917]/20 text-transparent hover:border-[#D4A359]'
                       }`}
                       aria-label={action.done ? `Mark action ${idx + 1} incomplete` : `Mark action ${idx + 1} complete`}
@@ -733,7 +739,7 @@ export const MandalaView: React.FC<MandalaViewProps> = ({
                               }
                               className={`absolute top-1 right-1 w-3.5 h-3.5 rounded-full border flex items-center justify-center transition-all ${
                                 action.done
-                                  ? 'bg-[#D4A359] border-[#B8832E] text-white'
+                                  ? 'bg-[#D4A359] border-[#B8832E] text-white animate-check-pop'
                                   : 'bg-[#FAF6EE] border-[#1C1917]/20 text-transparent hover:border-[#D4A359]'
                               }`}
                               aria-label={

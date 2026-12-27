@@ -14,6 +14,9 @@
   --color-kintsugi-dark: #A87B32;
   --color-matcha: #4A7C59;
   --color-matcha-soft: #E5EDE4;
+  --color-twilight: #0F1320;
+  --color-twilight-mid: #1A1C2C;
+  --color-twilight-warm: #271E26;
   --color-paper-line: rgba(28, 25, 23, 0.11);
 
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -49,7 +52,7 @@
   textarea:focus-visible,
   select:focus-visible,
   a:focus-visible {
-    outline: 2px solid #C84B31;
+    outline: 2px solid #D4A359;
     outline-offset: 2px;
   }
 }
@@ -58,9 +61,18 @@
 .washi-surface {
   background-image:
     radial-gradient(rgba(28, 25, 23, 0.025) 1px, transparent 0),
-    radial-gradient(rgba(212, 163, 89, 0.04) 1px, transparent 0);
+    radial-gradient(rgba(212, 163, 89, 0.045) 1px, transparent 0);
   background-size: 26px 26px;
   background-position: 0 0, 13px 13px;
+}
+
+/* Deep Kintsugi Twilight Sky gradient for the New Year Homepage hero */
+.kintsugi-twilight {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 18%, rgba(212, 163, 89, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 65%, rgba(200, 75, 49, 0.18), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 86% 42%, rgba(232, 199, 132, 0.14), transparent 65%),
+    linear-gradient(180deg, #0D101B 0%, #171A2B 52%, #241D25 84%, #FAF6EE 100%);
 }
 
 /* Subtle kintsugi gold seam hairline */
@@ -71,7 +83,7 @@
     transparent 0%,
     rgba(212, 163, 89, 0.25) 15%,
     #D4A359 48%,
-    #E8C784 52%,
+    #F3DC9E 52%,
     rgba(212, 163, 89, 0.25) 85%,
     transparent 100%
   );
@@ -84,6 +96,86 @@
   box-shadow: inset 0 0 0 1px rgba(200, 75, 49, 0.2);
 }
 
+/* Subtle golden shimmer across New Year badge */
+@keyframes goldSweep {
+  0% {
+    background-position: -180% center;
+  }
+  100% {
+    background-position: 180% center;
+  }
+}
+
+.gold-shimmer-badge {
+  background: linear-gradient(
+    110deg,
+    rgba(212, 163, 89, 0.16) 0%,
+    rgba(212, 163, 89, 0.16) 35%,
+    rgba(255, 240, 199, 0.38) 50%,
+    rgba(212, 163, 89, 0.16) 65%,
+    rgba(212, 163, 89, 0.16) 100%
+  );
+  background-size: 260% 100%;
+  animation: goldSweep 5.5s linear infinite;
+}
+
+/* Floating ambient lantern glow embers */
+@keyframes emberFloat {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.95);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-22px) translateX(8px) scale(1.15);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(0px) translateX(0px) scale(0.95);
+    opacity: 0.25;
+  }
+}
+
+.animate-ember-slow {
+  animation: emberFloat 7.5s ease-in-out infinite;
+}
+
+.animate-ember-mid {
+  animation: emberFloat 5.6s ease-in-out infinite;
+}
+
+/* Soft lantern halo pulse */
+@keyframes lanternBreath {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-lantern-glow {
+  animation: lanternBreath 6.2s ease-in-out infinite;
+}
+
+/* Tactile spring pop on action checkmarks */
+@keyframes checkPop {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-check-pop {
+  animation: checkPop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 /* Kintsugi shimmer burst when checking off an action */
 @keyframes kintsugiShimmer {
   0% {
@@ -91,7 +183,7 @@
     opacity: 0;
   }
   25% {
-    opacity: 0.9;
+    opacity: 0.92;
   }
   100% {
     transform: translateX(180%) skewX(-18deg);
@@ -111,43 +203,66 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(232, 199, 132, 0.15) 25%,
-    rgba(212, 163, 89, 0.7) 50%,
-    rgba(255, 248, 224, 0.85) 55%,
-    rgba(212, 163, 89, 0.2) 75%,
+    rgba(232, 199, 132, 0.16) 25%,
+    rgba(212, 163, 89, 0.72) 50%,
+    rgba(255, 248, 224, 0.88) 55%,
+    rgba(212, 163, 89, 0.22) 75%,
     transparent 100%
   );
   animation: kintsugiShimmer 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: none;
 }
 
-/* Envelope flap 3D unwrap animation */
-.envelope-stage {
-  perspective: 1400px;
+/* Golden zone subtle animated stripe for 70-80% bar */
+@keyframes stripeShift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
 }
 
-.envelope-flap {
-  transform-origin: top center;
-  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
-  backface-visibility: hidden;
-}
-
-.envelope-flap-open {
-  transform: rotateX(-165deg);
-}
-
-/* Golden zone pulse highlight for 70-80% bar */
 .golden-zone-band {
   background: repeating-linear-gradient(
     -45deg,
     rgba(212, 163, 89, 0.32),
     rgba(212, 163, 89, 0.32) 5px,
-    rgba(232, 199, 132, 0.5) 5px,
-    rgba(232, 199, 132, 0.5) 10px
+    rgba(244, 213, 141, 0.56) 5px,
+    rgba(244, 213, 141, 0.56) 10px
   );
+  background-size: 28px 28px;
+  animation: stripeShift 3.6s linear infinite;
 }
 
-/* Subtle modal / drawer enter */
+/* Staggered view / hero entrance animations */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.animate-hero-2 {
+  animation: heroRise 680ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.animate-hero-3 {
+  animation: heroRise 720ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.animate-hero-4 {
+  animation: heroRise 760ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
 @keyframes softRise {
   from {
     opacity: 0;
@@ -160,7 +275,22 @@
 }
 
 .animate-soft-rise {
-  animation: softRise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: softRise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes gentleFade {
@@ -173,7 +303,20 @@
 }
 
 .animate-gentle-fade {
-  animation: gentleFade 200ms ease-out both;
+  animation: gentleFade 220ms ease-out both;
+}
+
+/* Tactile springy button micro-interaction */
+.spring-press {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease, background-color 180ms ease;
+}
+
+.spring-press:hover {
+  transform: translateY(-1.5px);
+}
+
+.spring-press:active {
+  transform: translateY(0.5px) scale(0.975);
 }
 
 /* Smooth custom scrollbar for full 9x9 mandala on mobile */

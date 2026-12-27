@@ -42,6 +42,7 @@ interface VisionBoardViewProps {
   onDeleteCard: (cardId: string) => void;
   onReorderCards: (fromIndex: number, toIndex: number) => void;
   onNotify: (message: string, tone?: 'info' | 'error') => void;
+  onGoldenZoneHit?: (pct: 70 | 80) => void;
 }
 
 const STICKER_POSITIONS = [
@@ -64,6 +65,7 @@ export const VisionBoardView: React.FC<VisionBoardViewProps> = ({
   onDeleteCard,
   onReorderCards,
   onNotify,
+  onGoldenZoneHit,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [activeCategory, setActiveCategory] = useState<string>('All');
@@ -215,7 +217,18 @@ export const VisionBoardView: React.FC<VisionBoardViewProps> = ({
       window.setTimeout(() => {
         setShimmerCardId((prev) => (prev === card.id ? null : prev));
       }, 820);
-      triggerKintsugiConfetti(origin, 'subtle');
+
+      const prevPct = cards.length > 0 ? (stats.completed / cards.length) * 100 : 0;
+      const nextPct = cards.length > 0 ? ((stats.completed + 1) / cards.length) * 100 : 0;
+      if (prevPct < 70 && nextPct >= 70) {
+        triggerKintsugiConfetti(origin, 'celebrate');
+        onGoldenZoneHit?.(70);
+      } else if (prevPct < 80 && nextPct >= 80) {
+        triggerKintsugiConfetti(origin, 'celebrate');
+        onGoldenZoneHit?.(80);
+      } else {
+        triggerKintsugiConfetti(origin, 'subtle');
+      }
     }
   };
 
@@ -573,9 +586,9 @@ export const VisionBoardView: React.FC<VisionBoardViewProps> = ({
                     <button
                       type="button"
                       onClick={(e) => handleToggleDone(e, card)}
-                      className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-all ${
+                      className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-all spring-press ${
                         card.completed
-                          ? 'bg-[#D4A359] border-[#B8832E] text-white'
+                          ? 'bg-[#D4A359] border-[#B8832E] text-white animate-check-pop'
                           : 'text-transparent hover:border-[#D4A359]'
                       }`}
                       style={

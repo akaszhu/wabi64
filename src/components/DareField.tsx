@@ -48,7 +48,7 @@ export const DareField: React.FC<DareFieldProps> = ({
           type="button"
           onClick={handleSpin}
           disabled={spinning}
-          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
+          className={`spring-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
             darkSurface
               ? 'bg-[#D4A359]/20 text-[#F6E3B4] hover:bg-[#D4A359]/30'
               : 'bg-[#FAF6EE] border border-[#1C1917]/15 text-[#1C1917] hover:border-[#D4A359] hover:bg-[#FAF1DF]/60'
